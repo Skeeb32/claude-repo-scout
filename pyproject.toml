@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "claude-repo-scout"
+version = "0.1.0"
+description = "A read-only, bounded MCP server for exploring a local code repository"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Repo Scout contributors" }]
+dependencies = ["mcp>=2,<3"]
+keywords = ["mcp", "claude", "repository", "developer-tools", "security"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Software Development",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8"]
+
+[project.scripts]
+repo-scout = "repo_scout.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/repo_scout"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
